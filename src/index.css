@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #F4F2EE;
+  --color-alabaster-elevated: #FAF9F6;
+  --color-charcoal: #1A1D20;
+  --color-charcoal-soft: #25292E;
+  --color-steel: #5F666E;
+  --color-ember: #C44B27;
+  --color-ember-dark: #A63C1D;
+  --color-alpine: #2B6A8E;
+  --color-alpine-dark: #215471;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: var(--color-alabaster);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Tier 2 Refined Architectural Elevation — calm, tactile depth */
+.arch-card-tier2 {
+  background: linear-gradient(180deg, #FDFCFA 0%, #F7F5F1 100%);
+  border: 1px solid rgba(26, 29, 32, 0.1);
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 36px -22px rgba(26, 29, 32, 0.16),
+    0 2px 8px -2px rgba(26, 29, 32, 0.05);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arch-card-tier2:hover {
+  transform: translateY(-2px);
+  border-color: rgba(26, 29, 32, 0.2);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 24px 44px -22px rgba(26, 29, 32, 0.22),
+    0 4px 12px -3px rgba(26, 29, 32, 0.08);
+}
+
+.arch-frame-3d {
+  position: relative;
+}
+
+.arch-frame-3d::before {
+  content: "";
+  position: absolute;
+  inset: 14px -10px -10px 14px;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(26, 29, 32, 0.14);
+  background: rgba(26, 29, 32, 0.03);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-card-tier2,
+  .arch-card-tier2:hover,
+  .arch-frame-3d::before {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Cascade Thermal & Hearth",
+  "description": "Architectural HVAC, high-efficiency heat pump, and chimney engineering studio serving Medford, Ashland, Central Point, and Grants Pass, Oregon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
