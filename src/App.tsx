@@ -7,6 +7,7 @@ import { Header } from './components/Header';
 import { HeatingCoolingView } from './components/HeatingCoolingView';
 import { HeroHome } from './components/HeroHome';
 import { MechanicalGalleryView } from './components/MechanicalGalleryView';
+import { HvacAiConcierge } from './components/HvacAiConcierge';
 import { TRIAGE_ISSUES } from './data/studioData';
 import type {
   DemoTier,
@@ -158,7 +159,13 @@ export default function App() {
       </main>
 
       <Footer tier={tier} onSelectTab={navigateToTab} />
-
+<HvacAiConcierge
+        activeTab={activeTab}
+        onNavigateTab={navigateToTab}
+        onPrefillDispatch={(payload) => {
+          setDispatchPrefill(payload);
+        }}
+      />
       <DemoTierSwitcher tier={tier} onChangeTier={handleChangeTier} />
     </div>
   );
